@@ -1,0 +1,186 @@
+/* ==========================================================================
+   DISEÑO RESPONSIVO (Móvil, Tablet y Escritorio)
+   Cumplimiento: Experiencia táctil optimizada, drawer lateral y mosaico fluido.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   TABLETS Y PANTALLAS MEDIANAS (<= 1024px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 220px;
+  }
+
+  .content-area {
+    padding: 20px 20px 48px 20px;
+  }
+
+  .header-search {
+    margin: 0 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   DISPOSITIVOS MÓVILES (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 58px;
+  }
+
+  .app-header {
+    padding: 0 12px;
+  }
+
+  .app-brand span.brand-text {
+    display: none; /* Ahorra espacio en móviles manteniendo el icono */
+  }
+
+  .header-search {
+    margin: 0 8px;
+    max-width: none;
+  }
+
+  .search-container {
+    height: 38px;
+    padding: 0 10px;
+  }
+
+  .search-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+  }
+
+  .search-input {
+    font-size: 0.875rem;
+  }
+
+  /* Sidebar móvil tipo Drawer lateral deslizante */
+  .app-sidebar {
+    position: fixed;
+    top: var(--header-height);
+    bottom: 0;
+    left: 0;
+    width: 280px !important;
+    z-index: 90;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+    background-color: var(--bg-surface);
+  }
+
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Fondo oscuro cuando el menú lateral está abierto en móvil */
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 80;
+  }
+
+  .sidebar-backdrop.active {
+    display: block;
+  }
+
+  .content-area {
+    padding: 16px 12px 64px 12px;
+  }
+
+  /* Creador de notas en móvil */
+  .note-creator-wrapper {
+    margin: 4px auto 20px auto;
+    width: 100%;
+  }
+
+  .creator-collapsed {
+    padding: 10px 14px;
+  }
+
+  .creator-expanded-container {
+    padding: 12px 14px;
+  }
+
+  .toolbar-btn {
+    width: 40px;
+    height: 40px; /* Tamaño táctil ergonómico */
+  }
+
+  /* Mosaico en móvil: 1 columna de ancho completo */
+  .masonry-grid {
+    column-count: 1 !important;
+    column-gap: 0;
+  }
+
+  .note-card {
+    margin-bottom: 14px;
+    width: 100%;
+  }
+
+  /* Barra de selección en móvil */
+  .selection-left {
+    gap: 6px;
+  }
+
+  .selection-counter {
+    font-size: 0.875rem;
+  }
+
+  .selection-pill-btn {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+
+  .selection-right {
+    gap: 2px;
+  }
+
+  .selection-action-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Modal en móvil */
+  .modal-box {
+    max-height: 96vh;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  /* Toast en móvil */
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PANTALLAS MUY PEQUEÑAS (<= 420px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 420px) {
+  .creator-toolbar {
+    gap: 2px;
+  }
+
+  .selection-pill-btn {
+    display: none;
+  }
+
+  .selection-action-btn {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   HERRAMIENTAS DE NOTA: entrada, compartir, buscar dentro de la nota
+   ========================================================================== */
+
+/* Botones redondeados con icono de trazo suave */
+.toolbar-btn svg.tool-ico { stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+#editEntryBtn:hover svg, #creatorEntryBtn:hover svg { transform: translateX(-3px) scale(1.12); }
+#editFindBtn:hover svg { transform: scale(1.14) rotate(-12deg); }
+#editShareBtn:hover svg, #btnTopShare:hover svg { transform: translateY(-2px) scale(1.1); }
+.toolbar-btn.pulse svg { animation: entryPulse 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes entryPulse { 0% { transform: translateX(0) scale(1); } 40% { transform: translateX(-6px) scale(1.25); } 100% { transform: translateX(0) scale(1); } }
+.toolbar-btn.active-find { color: var(--accent-primary); background-color: var(--bg-active-item); }
+.modal-footer .creator-toolbar { flex-wrap: wrap; }
+
+/* Barra de búsqueda dentro de la nota */
+.find-bar {
+  display: none; align-items: center; gap: 8px; padding: 10px 20px;
+  border-bottom: 1px solid var(--border-color); background-color: var(--bg-input);
+}
+.find-bar.open { display: flex; animation: findIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes findIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.find-bar .find-field {
+  flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+  background-color: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-full);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.find-bar .find-field:focus-within { border-color: var(--accent-primary); box-shadow: 0 0 0 3px var(--accent-glow); }
+.find-bar .find-field svg { color: var(--accent-primary); flex-shrink: 0; }
+.find-bar input { flex: 1; min-width: 0; color: var(--text-primary); font-size: 0.92rem; }
+.find-bar .find-count { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; min-width: 44px; text-align: right; }
+.find-bar .find-count.none { color: var(--color-danger); }
+.find-bar .find-nav {
+  width: 30px; height: 30px; border-radius: var(--radius-full); color: var(--text-secondary);
+  display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.find-bar .find-nav:hover { background-color: var(--bg-active-item); color: var(--accent-primary); }
+.find-bar .find-nav:active { transform: scale(0.88); }
+
+/* Resaltado: capa transparente superpuesta al textarea */
+.find-overlay {
+  position: absolute; pointer-events: none; overflow: hidden; color: transparent;
+  white-space: pre-wrap; overflow-wrap: break-word; word-wrap: break-word; z-index: 2;
+}
+.find-mark { color: transparent; background-color: color-mix(in srgb, var(--accent-primary) 35%, transparent); border-radius: 3px; }
+.find-mark.current { background-color: color-mix(in srgb, var(--accent-primary) 70%, transparent); box-shadow: 0 0 0 2px var(--accent-primary); animation: markPop 0.35s ease; }
+@keyframes markPop { from { box-shadow: 0 0 0 7px transparent; } to { box-shadow: 0 0 0 2px var(--accent-primary); } }
+.checklist-item.find-hit { background-color: color-mix(in srgb, var(--accent-primary) 18%, transparent); border-radius: var(--radius-sm); }
+.checklist-item.find-hit.find-current { box-shadow: 0 0 0 2px var(--accent-primary); }
+
+/* Ajustes: botón de entrada */
+.entry-preview {
+  display: flex; align-items: center; gap: 10px; margin: 6px 0 4px; padding: 10px 14px;
+  background-color: var(--bg-input); border: 1px dashed var(--border-accent); border-radius: var(--radius-md);
+  color: var(--text-secondary); font-size: 0.9rem;
+}
+.entry-preview .entry-chip {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex-shrink: 0;
+  border-radius: var(--radius-full); background-color: var(--accent-primary); color: var(--text-on-accent);
+}
+.entry-preview strong { color: var(--text-primary); }
+.entry-hour-row { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer; }
+.entry-hour-row input { width: 18px; height: 18px; accent-color: var(--accent-primary); cursor: pointer; }

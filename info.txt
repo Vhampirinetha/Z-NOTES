@@ -1,0 +1,30 @@
+MY NOTES  -  Información básica
+===============================
+
+Versión: 1.1
+
+QUÉ ES
+------
+MY NOTES es una aplicación de notas rápidas, listas, recordatorios, dibujos y
+etiquetas, pensada para funcionar igual en computador y celular.
+
+QUÉ PUEDES HACER
+----------------
+- Crear notas de texto y listas de verificación, con fotos y dibujos.
+- Organizar con etiquetas (hasta 1023 por nota), fijar, archivar y proteger con contraseña.
+- Ponerle un tema propio a cada nota, o cambiar el tema de toda la aplicación.
+- Buscar dentro de una nota (Ctrl + F) e insertar fecha y hora con el botón de entrada.
+- Compartir una nota como archivo .txt.
+- Programar recordatorios con aviso sonoro.
+
+TUS DATOS
+---------
+Por ahora todo se guarda en este dispositivo (en el navegador). Nada se envía a internet.
+Haz copias de seguridad desde Ajustes > Exportación y respaldo local (archivo .json).
+
+PRÓXIMAMENTE
+------------
+- Sincronización de tus notas entre todos tus dispositivos al conectar tu cuenta de Google.
+- Versiones para Android, iOS y HarmonyOS con el mismo diseño y las mismas funciones.
+
+Este texto es provisional: se reemplazará por la información definitiva.

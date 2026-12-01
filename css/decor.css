@@ -1,0 +1,147 @@
+/* ==========================================================================
+   AMBIENTACIÓN DE TEMAS: ilustraciones, superficies translúcidas y adornos
+   ========================================================================== */
+
+/* ---- Paleta de las ilustraciones (se deriva del acento de cada tema) ---- */
+/* En modo «Teñir todo» estas variables ganan a las de cada tema y siguen el acento elegido */
+:root, html[data-accent-all="on"] {
+  --d-b1: color-mix(in srgb, var(--accent-primary) 45%, #fff);
+  --d-b2: var(--accent-primary);
+  --d-b3: color-mix(in srgb, var(--accent-primary) 25%, #fff);
+  --d-core: var(--accent-primary-hover, var(--accent-primary));
+  --d-wood: color-mix(in srgb, var(--text-secondary) 65%, transparent);
+  --d-pag: color-mix(in srgb, var(--text-secondary) 45%, transparent);
+  --d-pag2: color-mix(in srgb, var(--accent-primary) 55%, transparent);
+  --d-cloud: color-mix(in srgb, var(--bg-card) 70%, transparent);
+  --d-h1: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  --d-h2: color-mix(in srgb, var(--accent-primary) 20%, transparent);
+  --d-h3: color-mix(in srgb, var(--accent-primary) 28%, transparent);
+  --d-w1: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  --d-w2: color-mix(in srgb, var(--accent-primary) 22%, transparent);
+  --d-w3: color-mix(in srgb, var(--accent-primary) 32%, transparent);
+  --d-m1: color-mix(in srgb, var(--text-muted) 18%, transparent);
+  --d-m2: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  --d-snow: color-mix(in srgb, var(--bg-card) 85%, #fff);
+  --d-pine1: color-mix(in srgb, var(--accent-primary) 22%, transparent);
+  --d-pine2: color-mix(in srgb, var(--accent-primary) 34%, transparent);
+  --d-city: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  --d-win: var(--accent-primary);
+  --d-sun: color-mix(in srgb, var(--accent-primary) 32%, transparent);
+  --d-sun2: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  --d-moon: color-mix(in srgb, var(--accent-primary) 22%, #fff);
+  --d-planet: color-mix(in srgb, var(--accent-primary) 55%, transparent);
+  --d-ring: color-mix(in srgb, var(--accent-primary) 55%, transparent);
+  --d-bird: color-mix(in srgb, var(--text-secondary) 60%, transparent);
+  --d-ray: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+  --d-cup: color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  --d-steam: color-mix(in srgb, var(--accent-primary) 45%, transparent);
+}
+[data-theme="sakura"] { --d-b1:#F9A8D4; --d-b2:#F472B6; --d-b3:#FBCFE8; --d-core:#BE185D; --d-wood:#7A4A3A; --d-pag:#B76A8A; --d-pag2:#8E3E63; --d-cloud:rgba(255,255,255,.75); --d-sun:rgba(249,168,212,.5); --d-sun2:rgba(249,168,212,.22); }
+[data-theme="sakuranight"] { --d-b1:#F9A8D4; --d-b2:#F472B6; --d-b3:#FBCFE8; --d-core:#BE185D; --d-wood:#5A3A4A; --d-pag:#4A2A45; --d-pag2:#7A3A66; --d-moon:#FDE7F3; --d-sun2:rgba(253,231,243,.12); --d-cloud:rgba(255,255,255,.06); }
+[data-theme="lavender"] { --d-b1:#C4B5FD; --d-b2:#A78BFA; --d-b3:#DDD6FE; --d-core:#6D28D9; --d-wood:#6B5B8A; }
+[data-theme="autumn"] { --d-b1:#D2691E; --d-b2:#E8A317; --d-b3:#B7410E; --d-wood:#6B4423; --d-sun:rgba(232,163,23,.5); --d-sun2:rgba(232,163,23,.2); --d-h1:rgba(210,105,30,.16); --d-h2:rgba(210,105,30,.24); --d-h3:rgba(183,65,14,.3); }
+[data-theme="forest"] { --d-pine1:rgba(16,185,129,.3); --d-pine2:rgba(5,150,105,.48); --d-moon:#D1FAE5; }
+[data-theme="sunset"] { --d-sun:rgba(255,90,31,.5); --d-sun2:rgba(255,140,60,.22); --d-h1:rgba(255,90,31,.16); --d-h2:rgba(220,60,20,.22); --d-h3:rgba(190,40,15,.28); --d-cloud:rgba(255,255,255,.5); }
+[data-theme="cyberpunk"] { --d-city:rgba(250,204,21,.1); --d-win:#FACC15; --d-moon:#FDE68A; }
+[data-theme="synthwave"] { --d-sun:rgba(255,42,133,.85); --d-city:rgba(168,85,247,.3); --d-win:#22D3EE; }
+[data-theme="matrix"] { --d-city:rgba(0,255,65,.08); --d-win:#00FF41; }
+[data-theme="gold"] { --d-moon:#FDE68A; }
+[data-theme="crimson"] { --d-moon:#FB7185; --d-sun2:rgba(244,63,94,.2); }
+[data-theme="galaxy"] { --d-planet:#6D28D9; --d-ring:rgba(217,70,239,.65); --d-moon:#E9D5FF; }
+[data-theme="dark"] { --d-moon:#E9D5FF; }
+[data-theme="aurora"] { --d-moon:#D1FAE5; --d-pine1:rgba(52,211,153,.2); --d-pine2:rgba(52,211,153,.32); }
+[data-theme="nordic"], [data-theme="snow"] { --d-m1:rgba(136,192,208,.28); --d-m2:rgba(136,192,208,.45); --d-pine1:rgba(136,192,208,.3); --d-pine2:rgba(94,129,172,.45); --d-snow:#FFFFFF; }
+[data-theme="coffee"] { --d-cup:rgba(245,158,11,.3); --d-steam:rgba(245,158,11,.5); }
+
+/* ---- Capa de escenas ---- */
+.theme-decor { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+html[data-decor="off"] .theme-decor { display: none; }
+.decor-scene { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+.decor-scene.in { opacity: 1; }
+.dp { position: absolute; pointer-events: none; }
+.dp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.flip-xy svg { transform: scale(-1, -1); }
+
+/* ---- Superficies translúcidas para dejar ver la ilustración ---- */
+html:not([data-decor="off"]) .app-header {
+  background-color: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+}
+html:not([data-decor="off"]) .app-sidebar {
+  background-color: color-mix(in srgb, var(--bg-sidebar) 68%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+/* Las tarjetas NO llevan desenfoque: dentro del mosaico de columnas provoca bandas fantasma en Chromium */
+html:not([data-decor="off"]) .note-card { background-color: color-mix(in srgb, var(--bg-card) 90%, transparent); }
+html:not([data-decor="off"]) .note-creator,
+html:not([data-decor="off"]) .settings-card {
+  background-color: color-mix(in srgb, var(--bg-card) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+
+/* ---- Adornos de las tarjetas: forma y color según el tema ---- */
+[data-theme="light"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='4.5' fill='%2300E676'/%3E%3Cg stroke='%2300E676' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 -11V-8M0 8V11M-11 0H-8M8 0H11M-7.8 -7.8L-5.7 -5.7M5.7 5.7L7.8 7.8M-7.8 7.8L-5.7 5.7M5.7 -5.7L7.8 -7.8'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-theme="sunset"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='4.5' fill='%23FF5A1F'/%3E%3Cg stroke='%23FF5A1F' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 -11V-8M0 8V11M-11 0H-8M8 0H11M-7.8 -7.8L-5.7 -5.7M5.7 5.7L7.8 7.8M-7.8 7.8L-5.7 5.7M5.7 -5.7L7.8 -7.8'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-theme="dark"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%23A855F7' d='M0 -11 Q1.5 -1.5 11 0 Q1.5 1.5 0 11 Q-1.5 1.5 -11 0 Q-1.5 -1.5 0 -11Z'/%3E%3C/svg%3E"); }
+[data-theme="ocean"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='9' fill='none' stroke='%2306B6D4' stroke-width='2.4'/%3E%3Ccircle cx='-3' cy='-3' r='2.2' fill='%2306B6D4'/%3E%3C/svg%3E"); }
+[data-theme="forest"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%2310B981' d='M0 -11 C9 -4 8 7 0 11 C-8 7 -9 -4 0 -11Z'/%3E%3Cpath d='M0 -8V9' stroke='%23fff' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/svg%3E"); }
+[data-theme="cyberpunk"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M-10 4V-10H4' fill='none' stroke='%23FACC15' stroke-width='3'/%3E%3Crect x='-1' y='-1' width='5' height='5' fill='%23FACC15'/%3E%3C/svg%3E"); }
+[data-theme="sakura"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23EC4899'%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(0)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(72)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(144)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(216)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2' fill='%23fff' fill-opacity='.75'/%3E%3C/svg%3E"); }
+[data-theme="nordic"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%2388C0D0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 -10V10'/%3E%3Cpath d='M-8.7 -5L8.7 5'/%3E%3Cpath d='M-8.7 5L8.7 -5'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-theme="coffee"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%23F59E0B' fill-rule='evenodd' transform='rotate(35)' d='M-5.5 0a5.5 10 0 1 0 11 0a5.5 10 0 1 0 -11 0ZM0 -9q-3.4 9 0 18q3.4 -9 0 -18Z'/%3E%3C/svg%3E"); }
+[data-theme="crimson"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%23F43F5E' d='M0 -11 Q1.5 -1.5 11 0 Q1.5 1.5 0 11 Q-1.5 1.5 -11 0 Q-1.5 -1.5 0 -11Z'/%3E%3C/svg%3E"); }
+[data-theme="lavender"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%237C3AED'%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(0)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(72)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(144)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(216)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2' fill='%23fff' fill-opacity='.75'/%3E%3C/svg%3E"); }
+[data-theme="matrix"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M-10 4V-10H4' fill='none' stroke='%2300FF41' stroke-width='3'/%3E%3Crect x='-1' y='-1' width='5' height='5' fill='%2300FF41'/%3E%3C/svg%3E"); }
+[data-theme="gold"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%23EAB308' d='M0 -11 Q1.5 -1.5 11 0 Q1.5 1.5 0 11 Q-1.5 1.5 -11 0 Q-1.5 -1.5 0 -11Z'/%3E%3C/svg%3E"); }
+[data-theme="mint"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%230D9488' d='M0 -11 C9 -4 8 7 0 11 C-8 7 -9 -4 0 -11Z'/%3E%3Cpath d='M0 -8V9' stroke='%23fff' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/svg%3E"); }
+[data-theme="galaxy"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%23D946EF' d='M0 -11 Q1.5 -1.5 11 0 Q1.5 1.5 0 11 Q-1.5 1.5 -11 0 Q-1.5 -1.5 0 -11Z'/%3E%3C/svg%3E"); }
+[data-theme="synthwave"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M-10 4V-10H4' fill='none' stroke='%23FF2A85' stroke-width='3'/%3E%3Crect x='-1' y='-1' width='5' height='5' fill='%23FF2A85'/%3E%3C/svg%3E"); }
+[data-theme="autumn"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%23D2691E' d='M0 -11 C9 -4 8 7 0 11 C-8 7 -9 -4 0 -11Z'/%3E%3Cpath d='M0 -8V9' stroke='%23fff' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/svg%3E"); }
+[data-theme="aurora"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%2334D399' d='M0 -11 Q1.5 -1.5 11 0 Q1.5 1.5 0 11 Q-1.5 1.5 -11 0 Q-1.5 -1.5 0 -11Z'/%3E%3C/svg%3E"); }
+[data-theme="snow"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%233B82F6' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 -10V10'/%3E%3Cpath d='M-8.7 -5L8.7 5'/%3E%3Cpath d='M-8.7 5L8.7 -5'/%3E%3C/g%3E%3C/svg%3E"); }
+[data-theme="sakuranight"] { --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23F472B6'%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(0)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(72)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(144)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(216)'/%3E%3Cellipse cy='-6' rx='4.2' ry='6' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2' fill='%23fff' fill-opacity='.75'/%3E%3C/svg%3E"); }
+
+html:not([data-decor="off"]) .note-card::before,
+html:not([data-decor="off"]) .note-card::after {
+  content: ''; position: absolute; z-index: 3; pointer-events: none;
+  background: var(--orn) center / contain no-repeat;
+}
+html:not([data-decor="off"]) .note-card::before {
+  top: 4px; left: 4px; width: 18px; height: 18px;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html:not([data-decor="off"]) .note-card::after { bottom: 9px; left: 11px; width: 14px; height: 14px; opacity: 0.4; }
+html:not([data-decor="off"]) .note-card:hover::before { transform: rotate(72deg) scale(1.18); }
+
+/* ---- Casilla de activar/desactivar ilustraciones ---- */
+.decor-toggle-row {
+  display: flex; align-items: center; gap: 10px; margin: 4px 0 18px;
+  font-size: 0.9rem; color: var(--text-secondary); cursor: pointer;
+}
+.decor-toggle-row input { width: 18px; height: 18px; accent-color: var(--accent-primary); cursor: pointer; }
+
+/* ---- Barra lateral colapsada: iconos y círculo perfectamente centrados ---- */
+.app-sidebar.collapsed .sidebar-nav-item { padding: 0; justify-content: center; gap: 0; }
+.app-sidebar.collapsed .sidebar-nav-item svg { margin: 0; }
+
+/* ---- Animaciones de las ilustraciones ---- */
+.a-sway { transform-origin: 100% 0; animation: sway 7s ease-in-out infinite alternate; }
+.a-sway2 { transform-origin: 0 100%; animation: sway 8s ease-in-out infinite alternate-reverse; }
+.a-sway3 { transform-origin: 50% 100%; animation: sway 6s ease-in-out infinite alternate; }
+.a-drift { animation: drift 46s ease-in-out infinite alternate; }
+.a-pulse { animation: breathe 7s ease-in-out infinite; }
+.a-float { animation: floatY 7s ease-in-out infinite; }
+.a-fly { animation: fly 34s linear infinite; }
+.a-wave { animation: waveDrift 10s ease-in-out infinite alternate; }
+.steam { stroke-dasharray: 60 40; animation: steam 3.2s ease-in-out infinite; }
+.win { animation: flick 6s ease-in-out infinite; }
+@keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
+@keyframes drift { from { transform: translateX(-3vw); } to { transform: translateX(4vw); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes fly { from { transform: translateX(-10vw); } to { transform: translateX(78vw) translateY(-4vh); } }
+@keyframes waveDrift { from { transform: translateX(-2.5%); } to { transform: translateX(2.5%); } }
+@keyframes steam { 0% { stroke-dashoffset: 100; opacity: 0; } 40% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes flick { 0%, 100% { opacity: 0.25; } 45% { opacity: 1; } 60% { opacity: 0.5; } }
+
+@media (max-width: 700px) { .theme-decor { opacity: 0.7; } }

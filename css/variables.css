@@ -1,0 +1,649 @@
+/* ==========================================================================
+   VARIABLES DE DISEÑO - SISTEMA DE 20 TEMAS NATIVOS
+   Especificaciones:
+   - Colores planos limpios de alto contraste. Sin degradados en superficies.
+   - Cada tema define paleta completa + variables de acento para animaciones de fondo.
+   ========================================================================== */
+
+:root {
+  --transition-speed: 0.35s;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  --header-height: 64px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
+}
+
+/* 1. DÍA NEÓN (Blanco atenuado + Verde Neón) */
+[data-theme="light"] {
+  --bg-app: #EEF1F5;
+  --bg-sidebar: #F4F6F9;
+  --bg-surface: #F7F9FB;
+  --bg-card: #FAFBFD;
+  --bg-card-hover: #FFFFFF;
+  --bg-input: #E8ECF2;
+  --bg-active-item: #DCFCE7;
+  --bg-modal-backdrop: rgba(15, 23, 42, 0.45);
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #7C8B9E;
+  --text-on-accent: #022C14;
+  --border-color: #D8E0E8;
+  --border-hover: #B8C4D0;
+  --border-accent: #00E676;
+  --border-active: #00E676;
+  --accent-primary: #00E676;
+  --accent-primary-hover: #00C853;
+  --accent-secondary: #10B981;
+  --accent-glow: rgba(0, 230, 118, 0.25);
+  --badge-bg: #E2FBE9;
+  --badge-text: #047857;
+  --badge-border: #86EFAC;
+  --color-danger: #EF4444;
+  --color-danger-bg: #FEF2F2;
+  --color-danger-border: #FECACA;
+  --color-pinned: #00C853;
+}
+
+/* 2. ATARDECER (Melocotón/Ámbar cálido + Naranja Coral) */
+[data-theme="sunset"] {
+  --bg-app: #F8E2D0;
+  --bg-sidebar: #FCECE0;
+  --bg-surface: #FDF2E9;
+  --bg-card: #FFF7F0;
+  --bg-card-hover: #FFFFFF;
+  --bg-input: #F4DEC9;
+  --bg-active-item: #FFE0CC;
+  --bg-modal-backdrop: rgba(45, 18, 25, 0.52);
+  --text-primary: #2D1219;
+  --text-secondary: #683640;
+  --text-muted: #9C6A70;
+  --text-on-accent: #FFFFFF;
+  --border-color: #EEC4A8;
+  --border-hover: #E5986D;
+  --border-accent: #FF5A1F;
+  --border-active: #FF5A1F;
+  --accent-primary: #FF5A1F;
+  --accent-primary-hover: #E04810;
+  --accent-secondary: #F43F5E;
+  --accent-glow: rgba(255, 90, 31, 0.25);
+  --badge-bg: #FFE8DB;
+  --badge-text: #C2410C;
+  --badge-border: #FDBA74;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEE2E2;
+  --color-danger-border: #FCA5A5;
+  --color-pinned: #FF5A1F;
+}
+
+/* 3. NOCHE OLED (Negro OLED puro + Morado Neón) */
+[data-theme="dark"] {
+  --bg-app: #000000;
+  --bg-sidebar: #000000;
+  --bg-surface: #070709;
+  --bg-card: #050507;
+  --bg-card-hover: #0E0E14;
+  --bg-input: #0B0B0F;
+  --bg-active-item: #1B0F2A;
+  --bg-modal-backdrop: rgba(0, 0, 0, 0.85);
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #64748B;
+  --text-on-accent: #FFFFFF;
+  --border-color: #242233;
+  --border-hover: #3E3858;
+  --border-accent: #A855F7;
+  --border-active: #C084FC;
+  --accent-primary: #A855F7;
+  --accent-primary-hover: #9333EA;
+  --accent-secondary: #C084FC;
+  --accent-glow: rgba(168, 85, 247, 0.3);
+  --badge-bg: #1F1133;
+  --badge-text: #E9D5FF;
+  --badge-border: #6B21A8;
+  --color-danger: #F87171;
+  --color-danger-bg: #290E11;
+  --color-danger-border: #7F1D1D;
+  --color-pinned: #C084FC;
+}
+
+/* 4. OCÉANO PROFUNDO (Azul abisal + Cian eléctrico) */
+[data-theme="ocean"] {
+  --bg-app: #061320;
+  --bg-sidebar: #08192A;
+  --bg-surface: #0B2035;
+  --bg-card: #0D253E;
+  --bg-card-hover: #112F4E;
+  --bg-input: #091B2E;
+  --bg-active-item: #0E3755;
+  --bg-modal-backdrop: rgba(3, 10, 18, 0.8);
+  --text-primary: #E0F2FE;
+  --text-secondary: #93C5FD;
+  --text-muted: #5C8AB0;
+  --text-on-accent: #031522;
+  --border-color: #163B5C;
+  --border-hover: #225482;
+  --border-accent: #06B6D4;
+  --border-active: #22D3EE;
+  --accent-primary: #06B6D4;
+  --accent-primary-hover: #0891B2;
+  --accent-secondary: #38BDF8;
+  --accent-glow: rgba(6, 182, 212, 0.3);
+  --badge-bg: #0B334D;
+  --badge-text: #67E8F9;
+  --badge-border: #0E7490;
+  --color-danger: #FB7185;
+  --color-danger-bg: #350F1A;
+  --color-danger-border: #881337;
+  --color-pinned: #22D3EE;
+}
+
+/* 5. BOSQUE MÍSTICO (Verde pino oscuro + Esmeralda vivo) */
+[data-theme="forest"] {
+  --bg-app: #07140E;
+  --bg-sidebar: #091B13;
+  --bg-surface: #0D2419;
+  --bg-card: #102B1E;
+  --bg-card-hover: #153626;
+  --bg-input: #0A1E15;
+  --bg-active-item: #143D29;
+  --bg-modal-backdrop: rgba(4, 12, 8, 0.82);
+  --text-primary: #ECFDF5;
+  --text-secondary: #A7F3D0;
+  --text-muted: #5E9C7F;
+  --text-on-accent: #042214;
+  --border-color: #1A4230;
+  --border-hover: #276147;
+  --border-accent: #10B981;
+  --border-active: #34D399;
+  --accent-primary: #10B981;
+  --accent-primary-hover: #059669;
+  --accent-secondary: #34D399;
+  --accent-glow: rgba(16, 185, 129, 0.28);
+  --badge-bg: #0E3A26;
+  --badge-text: #6EE7B7;
+  --badge-border: #047857;
+  --color-danger: #F87171;
+  --color-danger-bg: #2D1012;
+  --color-danger-border: #7F1D1D;
+  --color-pinned: #34D399;
+}
+
+/* 6. CYBERPUNK 2077 (Índigo oscuro + Amarillo Neón) */
+[data-theme="cyberpunk"] {
+  --bg-app: #0D0B1A;
+  --bg-sidebar: #120F24;
+  --bg-surface: #17132E;
+  --bg-card: #1A1635;
+  --bg-card-hover: #231D45;
+  --bg-input: #110E22;
+  --bg-active-item: #2C224A;
+  --bg-modal-backdrop: rgba(8, 6, 18, 0.85);
+  --text-primary: #FEF08A;
+  --text-secondary: #E9D5FF;
+  --text-muted: #8B7EB8;
+  --text-on-accent: #120E02;
+  --border-color: #32285C;
+  --border-hover: #4C3D8A;
+  --border-accent: #FACC15;
+  --border-active: #EC4899;
+  --accent-primary: #FACC15;
+  --accent-primary-hover: #EAB308;
+  --accent-secondary: #EC4899;
+  --accent-glow: rgba(250, 204, 21, 0.3);
+  --badge-bg: #2E2412;
+  --badge-text: #FDE047;
+  --badge-border: #A16207;
+  --color-danger: #FF2E63;
+  --color-danger-bg: #360B1A;
+  --color-danger-border: #9D174D;
+  --color-pinned: #FACC15;
+}
+
+/* 7. SAKURA (Rosa pálido suave + Flor de cerezo) */
+[data-theme="sakura"] {
+  --bg-app: #FDF2F6;
+  --bg-sidebar: #FCE7F0;
+  --bg-surface: #FFF5F9;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFF9FB;
+  --bg-input: #F9DCE8;
+  --bg-active-item: #FBCFE8;
+  --bg-modal-backdrop: rgba(60, 15, 35, 0.45);
+  --text-primary: #3B0D22;
+  --text-secondary: #7D3656;
+  --text-muted: #AD708B;
+  --text-on-accent: #FFFFFF;
+  --border-color: #F3C4D7;
+  --border-hover: #E896B8;
+  --border-accent: #EC4899;
+  --border-active: #DB2777;
+  --accent-primary: #EC4899;
+  --accent-primary-hover: #DB2777;
+  --accent-secondary: #F472B6;
+  --accent-glow: rgba(236, 72, 153, 0.22);
+  --badge-bg: #FCE7F3;
+  --badge-text: #BE185D;
+  --badge-border: #F9A8D4;
+  --color-danger: #E11D48;
+  --color-danger-bg: #FFE4E6;
+  --color-danger-border: #FDA4AF;
+  --color-pinned: #EC4899;
+}
+
+/* 8. NÓRDICO POLAR (Gris hielo ártico + Azul glacial) */
+[data-theme="nordic"] {
+  --bg-app: #2E3440;
+  --bg-sidebar: #353C4A;
+  --bg-surface: #3B4252;
+  --bg-card: #434C5E;
+  --bg-card-hover: #4C566A;
+  --bg-input: #343B49;
+  --bg-active-item: #4C566A;
+  --bg-modal-backdrop: rgba(24, 28, 36, 0.78);
+  --text-primary: #ECEFF4;
+  --text-secondary: #D8DEE9;
+  --text-muted: #9AA5B8;
+  --text-on-accent: #1E242E;
+  --border-color: #4C566A;
+  --border-hover: #64718B;
+  --border-accent: #88C0D0;
+  --border-active: #8FBCBB;
+  --accent-primary: #88C0D0;
+  --accent-primary-hover: #70B0C2;
+  --accent-secondary: #81A1C1;
+  --accent-glow: rgba(136, 192, 208, 0.28);
+  --badge-bg: #3A4B5C;
+  --badge-text: #88C0D0;
+  --badge-border: #5E81AC;
+  --color-danger: #BF616A;
+  --color-danger-bg: #3D2529;
+  --color-danger-border: #8A3F47;
+  --color-pinned: #88C0D0;
+}
+
+/* 9. CAFÉ ESPRESSO (Marrón tostado + Crema caramelo) */
+[data-theme="coffee"] {
+  --bg-app: #1B130E;
+  --bg-sidebar: #221812;
+  --bg-surface: #281D16;
+  --bg-card: #2E221A;
+  --bg-card-hover: #382A20;
+  --bg-input: #201711;
+  --bg-active-item: #3D2B1F;
+  --bg-modal-backdrop: rgba(16, 10, 6, 0.8);
+  --text-primary: #F5E6D3;
+  --text-secondary: #D7BA9B;
+  --text-muted: #9A7B5F;
+  --text-on-accent: #1B130E;
+  --border-color: #463427;
+  --border-hover: #634A38;
+  --border-accent: #D97706;
+  --border-active: #F59E0B;
+  --accent-primary: #F59E0B;
+  --accent-primary-hover: #D97706;
+  --accent-secondary: #FBBF24;
+  --accent-glow: rgba(245, 158, 11, 0.25);
+  --badge-bg: #3D2812;
+  --badge-text: #FCD34D;
+  --badge-border: #92400E;
+  --color-danger: #F87171;
+  --color-danger-bg: #351512;
+  --color-danger-border: #7F1D1D;
+  --color-pinned: #F59E0B;
+}
+
+/* 10. CARMESÍ NOCTURNO (Negro carbón + Rojo rubí) */
+[data-theme="crimson"] {
+  --bg-app: #0F0709;
+  --bg-sidebar: #160A0D;
+  --bg-surface: #1C0D11;
+  --bg-card: #211015;
+  --bg-card-hover: #2B151C;
+  --bg-input: #14090C;
+  --bg-active-item: #3A131C;
+  --bg-modal-backdrop: rgba(10, 3, 5, 0.85);
+  --text-primary: #FFF1F2;
+  --text-secondary: #FECDD3;
+  --text-muted: #9F626C;
+  --text-on-accent: #FFFFFF;
+  --border-color: #3D1A23;
+  --border-hover: #5E2836;
+  --border-accent: #F43F5E;
+  --border-active: #FB7185;
+  --accent-primary: #F43F5E;
+  --accent-primary-hover: #E11D48;
+  --accent-secondary: #FB7185;
+  --accent-glow: rgba(244, 63, 94, 0.3);
+  --badge-bg: #3D101B;
+  --badge-text: #FDA4AF;
+  --badge-border: #9F1239;
+  --color-danger: #FF5555;
+  --color-danger-bg: #3D0D0D;
+  --color-danger-border: #991B1B;
+  --color-pinned: #FB7185;
+}
+
+/* 11. LAVANDA SUAVE (Lila claro + Violeta suave) */
+[data-theme="lavender"] {
+  --bg-app: #F3EFFB;
+  --bg-sidebar: #ECE6F8;
+  --bg-surface: #F7F4FD;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FBF9FF;
+  --bg-input: #E6DDF5;
+  --bg-active-item: #DDD6FE;
+  --bg-modal-backdrop: rgba(35, 20, 65, 0.45);
+  --text-primary: #241342;
+  --text-secondary: #5B4287;
+  --text-muted: #8B75B3;
+  --text-on-accent: #FFFFFF;
+  --border-color: #D5C8EE;
+  --border-hover: #B8A3E0;
+  --border-accent: #7C3AED;
+  --border-active: #6D28D9;
+  --accent-primary: #7C3AED;
+  --accent-primary-hover: #6D28D9;
+  --accent-secondary: #8B5CF6;
+  --accent-glow: rgba(124, 58, 237, 0.22);
+  --badge-bg: #EDE9FE;
+  --badge-text: #5B21B6;
+  --badge-border: #C4B5FD;
+  --color-danger: #E11D48;
+  --color-danger-bg: #FFE4E6;
+  --color-danger-border: #FDA4AF;
+  --color-pinned: #7C3AED;
+}
+
+/* 12. MATRIX TERMINAL (Negro terminal + Verde fósforo) */
+[data-theme="matrix"] {
+  --bg-app: #020804;
+  --bg-sidebar: #040D06;
+  --bg-surface: #061209;
+  --bg-card: #08170C;
+  --bg-card-hover: #0C2111;
+  --bg-input: #030B05;
+  --bg-active-item: #0D2914;
+  --bg-modal-backdrop: rgba(0, 6, 2, 0.88);
+  --text-primary: #4ADE80;
+  --text-secondary: #22C55E;
+  --text-muted: #15803D;
+  --text-on-accent: #021407;
+  --border-color: #144020;
+  --border-hover: #1E6330;
+  --border-accent: #00FF41;
+  --border-active: #4ADE80;
+  --accent-primary: #00FF41;
+  --accent-primary-hover: #00D936;
+  --accent-secondary: #22C55E;
+  --accent-glow: rgba(0, 255, 65, 0.3);
+  --badge-bg: #082911;
+  --badge-text: #4ADE80;
+  --badge-border: #166534;
+  --color-danger: #EF4444;
+  --color-danger-bg: #260A0A;
+  --color-danger-border: #7F1D1D;
+  --color-pinned: #00FF41;
+}
+
+/* 13. ORO IMPERIAL (Obsidiana + Dorado brillante) */
+[data-theme="gold"] {
+  --bg-app: #0D0D0F;
+  --bg-sidebar: #131316;
+  --bg-surface: #18181C;
+  --bg-card: #1D1D22;
+  --bg-card-hover: #25252C;
+  --bg-input: #141418;
+  --bg-active-item: #2C2612;
+  --bg-modal-backdrop: rgba(8, 8, 10, 0.85);
+  --text-primary: #FAF5E4;
+  --text-secondary: #D4C59A;
+  --text-muted: #8C8265;
+  --text-on-accent: #141004;
+  --border-color: #332E20;
+  --border-hover: #524930;
+  --border-accent: #EAB308;
+  --border-active: #FACC15;
+  --accent-primary: #EAB308;
+  --accent-primary-hover: #CA8A04;
+  --accent-secondary: #FDE047;
+  --accent-glow: rgba(234, 179, 8, 0.28);
+  --badge-bg: #2E250B;
+  --badge-text: #FDE047;
+  --badge-border: #854D0E;
+  --color-danger: #F87171;
+  --color-danger-bg: #2D1010;
+  --color-danger-border: #7F1D1D;
+  --color-pinned: #FACC15;
+}
+
+/* 14. MENTA FRESCA (Turquesa claro + Verde menta) */
+[data-theme="mint"] {
+  --bg-app: #E8F8F4;
+  --bg-sidebar: #DCF3ED;
+  --bg-surface: #F0FBF8;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F7FDFB;
+  --bg-input: #D2EDE6;
+  --bg-active-item: #CCFBF1;
+  --bg-modal-backdrop: rgba(10, 45, 38, 0.45);
+  --text-primary: #0B362E;
+  --text-secondary: #28665B;
+  --text-muted: #5E948A;
+  --text-on-accent: #FFFFFF;
+  --border-color: #B6E3D8;
+  --border-hover: #8AD0C0;
+  --border-accent: #0D9488;
+  --border-active: #14B8A6;
+  --accent-primary: #0D9488;
+  --accent-primary-hover: #0F766E;
+  --accent-secondary: #14B8A6;
+  --accent-glow: rgba(13, 148, 136, 0.22);
+  --badge-bg: #CCFBF1;
+  --badge-text: #0F766E;
+  --badge-border: #5EEAD4;
+  --color-danger: #E11D48;
+  --color-danger-bg: #FFE4E6;
+  --color-danger-border: #FDA4AF;
+  --color-pinned: #0D9488;
+}
+
+/* 15. GALAXIA CÓSMICA (Azul espacial + Magenta estelar) */
+[data-theme="galaxy"] {
+  --bg-app: #08091A;
+  --bg-sidebar: #0D0E26;
+  --bg-surface: #111330;
+  --bg-card: #15183B;
+  --bg-card-hover: #1C204D;
+  --bg-input: #0C0E24;
+  --bg-active-item: #27184A;
+  --bg-modal-backdrop: rgba(4, 5, 16, 0.86);
+  --text-primary: #F0F4FF;
+  --text-secondary: #C4B5FD;
+  --text-muted: #7C82B8;
+  --text-on-accent: #FFFFFF;
+  --border-color: #282B5E;
+  --border-hover: #3F448C;
+  --border-accent: #D946EF;
+  --border-active: #E879F9;
+  --accent-primary: #D946EF;
+  --accent-primary-hover: #C026D3;
+  --accent-secondary: #818CF8;
+  --accent-glow: rgba(217, 70, 239, 0.3);
+  --badge-bg: #2B1342;
+  --badge-text: #F0ABFC;
+  --badge-border: #86198F;
+  --color-danger: #FB7185;
+  --color-danger-bg: #360E1D;
+  --color-danger-border: #9F1239;
+  --color-pinned: #E879F9;
+}
+
+/* 16. SYNTHWAVE RETRO (Púrpura ochentero + Rosa/Cian retro) */
+[data-theme="synthwave"] {
+  --bg-app: #190B28;
+  --bg-sidebar: #210F36;
+  --bg-surface: #281340;
+  --bg-card: #2F174A;
+  --bg-card-hover: #3B1E5C;
+  --bg-input: #1E0D30;
+  --bg-active-item: #451B5E;
+  --bg-modal-backdrop: rgba(15, 5, 25, 0.85);
+  --text-primary: #FFE4FA;
+  --text-secondary: #F5B8EA;
+  --text-muted: #A96FB5;
+  --text-on-accent: #FFFFFF;
+  --border-color: #4D246E;
+  --border-hover: #70359E;
+  --border-accent: #FF2A85;
+  --border-active: #00F0FF;
+  --accent-primary: #FF2A85;
+  --accent-primary-hover: #E0196E;
+  --accent-secondary: #00F0FF;
+  --accent-glow: rgba(255, 42, 133, 0.32);
+  --badge-bg: #3F154D;
+  --badge-text: #FF85B8;
+  --badge-border: #9D174D;
+  --color-danger: #FF4D6D;
+  --color-danger-bg: #3D0C1B;
+  --color-danger-border: #9E1B3B;
+  --color-pinned: #00F0FF;
+}
+
+/* ==========================================================================
+   TEMAS NUEVOS (20 NATIVOS EN TOTAL)
+   ========================================================================== */
+
+/* 10. OTOÑO DORADO (Crema cálida + Naranja arce) */
+[data-theme="autumn"] {
+  --bg-app: #FBF1E3;
+  --bg-sidebar: #F7E6D0;
+  --bg-surface: #FFF7EC;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFFBF5;
+  --bg-input: #F3DFC6;
+  --bg-active-item: #F6D9B5;
+  --bg-modal-backdrop: rgba(60,30,10,0.45);
+  --text-primary: #3B2210;
+  --text-secondary: #7A4A24;
+  --text-muted: #A9825E;
+  --text-on-accent: #FFFFFF;
+  --border-color: #EBCFAE;
+  --border-hover: #D9A873;
+  --border-accent: #D2691E;
+  --border-active: #B7410E;
+  --accent-primary: #D2691E;
+  --accent-primary-hover: #B7410E;
+  --accent-secondary: #E8A317;
+  --accent-glow: rgba(210,105,30,0.22);
+  --badge-bg: #FDEBD3;
+  --badge-text: #9A4A12;
+  --badge-border: #F2C08A;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEE2E2;
+  --color-danger-border: #FCA5A5;
+  --color-pinned: #D2691E;
+}
+
+/* 17. AURORA BOREAL (Azul polar + Verde aurora) */
+[data-theme="aurora"] {
+  --bg-app: #07131F;
+  --bg-sidebar: #0B1B2B;
+  --bg-surface: #0E2236;
+  --bg-card: #11293F;
+  --bg-card-hover: #163350;
+  --bg-input: #0A1A2A;
+  --bg-active-item: #12384A;
+  --bg-modal-backdrop: rgba(2,8,14,0.78);
+  --text-primary: #E6FFF5;
+  --text-secondary: #B7E4D3;
+  --text-muted: #6FA596;
+  --text-on-accent: #04231A;
+  --border-color: #1B3A52;
+  --border-hover: #2C5A78;
+  --border-accent: #34D399;
+  --border-active: #6EE7B7;
+  --accent-primary: #34D399;
+  --accent-primary-hover: #6EE7B7;
+  --accent-secondary: #A78BFA;
+  --accent-glow: rgba(52,211,153,0.25);
+  --badge-bg: #0F3A33;
+  --badge-text: #6EE7B7;
+  --badge-border: #1F6B58;
+  --color-danger: #FB7185;
+  --color-danger-bg: #3A1420;
+  --color-danger-border: #7F2A3E;
+  --color-pinned: #34D399;
+}
+
+/* 18. INVIERNO NEVADO (Blanco hielo + Azul cielo) */
+[data-theme="snow"] {
+  --bg-app: #EEF5FB;
+  --bg-sidebar: #E4EEF8;
+  --bg-surface: #F6FAFE;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F4F9FF;
+  --bg-input: #DCE9F6;
+  --bg-active-item: #D2E4F7;
+  --bg-modal-backdrop: rgba(15,30,50,0.45);
+  --text-primary: #0F2A44;
+  --text-secondary: #3E5F80;
+  --text-muted: #7B97B3;
+  --text-on-accent: #FFFFFF;
+  --border-color: #CFE0F0;
+  --border-hover: #9CBFE0;
+  --border-accent: #3B82F6;
+  --border-active: #2563EB;
+  --accent-primary: #3B82F6;
+  --accent-primary-hover: #2563EB;
+  --accent-secondary: #60A5FA;
+  --accent-glow: rgba(59,130,246,0.22);
+  --badge-bg: #DBEAFE;
+  --badge-text: #1D4ED8;
+  --badge-border: #93C5FD;
+  --color-danger: #E11D48;
+  --color-danger-bg: #FFE4E6;
+  --color-danger-border: #FDA4AF;
+  --color-pinned: #3B82F6;
+}
+
+/* 19. HANAMI NOCTURNO (Ciruela oscura + Rosa sakura) */
+[data-theme="sakuranight"] {
+  --bg-app: #1A0F1E;
+  --bg-sidebar: #22142A;
+  --bg-surface: #2A1932;
+  --bg-card: #33203D;
+  --bg-card-hover: #3D2749;
+  --bg-input: #20122A;
+  --bg-active-item: #4A2A58;
+  --bg-modal-backdrop: rgba(10,4,14,0.8);
+  --text-primary: #FFE9F4;
+  --text-secondary: #F3C2DB;
+  --text-muted: #B684A0;
+  --text-on-accent: #2A0A1E;
+  --border-color: #4A2D57;
+  --border-hover: #6D4382;
+  --border-accent: #F472B6;
+  --border-active: #F9A8D4;
+  --accent-primary: #F472B6;
+  --accent-primary-hover: #F9A8D4;
+  --accent-secondary: #C084FC;
+  --accent-glow: rgba(244,114,182,0.28);
+  --badge-bg: #4A1D3A;
+  --badge-text: #F9A8D4;
+  --badge-border: #7A2F5E;
+  --color-danger: #FB7185;
+  --color-danger-bg: #3A1420;
+  --color-danger-border: #7F2A3E;
+  --color-pinned: #F472B6;
+}

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MY NOTES: aplicación web de notas con temas Día, Atardecer y Noche OLED, listas de verificación, imágenes, recordatorios y notas protegidas con contraseña.">
+  <meta name="theme-color" content="#EEF1F5">
+  <title>MY NOTES - Notas, Listas y Recordatorios</title>
+
+  <!-- Hojas de Estilos Modulares -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/decor.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/notetools.css">
+  <link rel="stylesheet" href="css/features.css">
+</head>
+<body>
+  <!-- Capas de Fondo Independiente (Imagen + Atenuador + Animación Canvas) -->
+  <div id="bgImageLayer" class="bg-image-layer"></div>
+  <div id="bgImageDimmer" class="bg-image-dimmer"></div>
+  <canvas id="bgEffectsCanvas" class="bg-effects-canvas"></canvas>
+
+  <!-- ======================================================================
+       BARRA SUPERIOR (HEADER)
+       ====================================================================== -->
+  <header class="app-header">
+    <!-- Vista Normal del Header (Búsqueda y Navegación) -->
+    <div id="headerNormal" class="header-content-normal">
+      <div class="header-left">
+        <button id="menuToggleBtn" class="menu-toggle-btn" data-tooltip="Menú lateral" data-tooltip-pos="bottom-start" aria-label="Abrir o cerrar menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="app-brand">
+          <div class="brand-icon">M</div>
+          <span class="brand-text">MY NOTES</span>
+        </div>
+
+        <button id="syncBtn" class="icon-btn sync-btn" data-tooltip="Sincronizar notas (se activará al conectar con Google)" data-tooltip-pos="bottom-start" aria-label="Sincronizar notas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+      </div>
+
+      <!-- Barra de búsqueda central -->
+      <div class="header-search">
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar notas, tareas o recordatorios..." autocomplete="off">
+          <button id="searchClearBtn" class="search-clear-btn" data-tooltip="Borrar búsqueda" aria-label="Borrar búsqueda">✕</button>
+        </div>
+      </div>
+
+      <!-- Acciones de cabecera -->
+      <div class="header-right">
+        <button id="viewToggleBtn" class="icon-btn" data-tooltip="Ver como lista" data-tooltip-pos="bottom-end" aria-label="Cambiar entre cuadrícula y lista">
+          <svg class="ico-to-list" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg class="ico-to-grid" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        </button>
+        <button id="headerSettingsBtn" class="icon-btn" data-tooltip="Ajustes, temas y exportación" data-tooltip-pos="bottom-end" aria-label="Ir a Ajustes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button id="headerAppsBtn" class="icon-btn" data-tooltip="Más opciones e información" data-tooltip-pos="bottom-end" aria-label="Más opciones e información" aria-haspopup="menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra Superior de Selección Múltiple (Opciones movidas arriba con tooltips) -->
+    <div id="headerSelection" class="header-content-selection">
+      <div class="selection-left">
+        <button id="btnDeselectAll" class="selection-action-btn" data-tooltip="Cancelar selección (Esc)" data-tooltip-pos="bottom-start" aria-label="Cancelar selección">✕</button>
+        <span id="selectionCounter" class="selection-counter">0 seleccionadas</span>
+        <button id="btnSelectAll" class="selection-pill-btn" data-tooltip="Seleccionar o deseleccionar todas" aria-label="Seleccionar todas">Seleccionar todas</button>
+      </div>
+
+      <div class="selection-right">
+        <!-- 1. Fijar / Desfijar notas seleccionadas -->
+        <button id="btnTopPin" class="selection-action-btn" data-tooltip="Fijar / Desfijar" aria-label="Fijar o desfijar seleccionadas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+
+        <!-- 2. Poner o gestionar contraseña -->
+        <button id="btnTopLock" class="selection-action-btn" data-tooltip="Contraseña / Proteger" aria-label="Poner o gestionar contraseña">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+
+        <!-- 3. Recordatorio para seleccionadas -->
+        <button id="btnTopReminder" class="selection-action-btn" data-tooltip="Programar recordatorio" aria-label="Programar recordatorio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>
+
+        <!-- 4. Exportar seleccionadas a .txt -->
+        <button id="btnTopTag" class="selection-action-btn" data-tooltip="Etiquetas" aria-label="Poner o quitar etiquetas">
+          <svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/></svg>
+        </button>
+
+        <button id="btnTopShare" class="selection-action-btn" data-tooltip="Compartir (.txt)" aria-label="Compartir como texto">
+          <svg class="tool-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="2.8"></circle><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="19" r="2.8"></circle><line x1="8.5" y1="10.7" x2="15.5" y2="6.3"></line><line x1="8.5" y1="13.3" x2="15.5" y2="17.7"></line></svg>
+        </button>
+
+        <button id="btnTopExportTxt" class="selection-action-btn" data-tooltip="Exportar a .txt" aria-label="Exportar como texto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+
+        <!-- 5. Archivar seleccionadas -->
+        <button id="btnTopArchive" class="selection-action-btn" data-tooltip="Archivar notas" aria-label="Archivar seleccionadas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="21 8 21 21 3 21 3 8"></polyline>
+            <rect x="1" y="3" width="22" height="5"></rect>
+            <line x1="10" y1="12" x2="14" y2="12"></line>
+          </svg>
+        </button>
+
+        <!-- 6. Enviar a papelera seleccionadas -->
+        <button id="btnTopTrash" class="selection-action-btn delete-btn" data-tooltip="Enviar a papelera" data-tooltip-pos="bottom-end" aria-label="Enviar a papelera">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+
+        <!-- Acciones especiales para la papelera -->
+        <button id="btnTopRestore" class="selection-action-btn" style="display: none;" data-tooltip="Restaurar notas" aria-label="Restaurar notas seleccionadas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+        </button>
+        <button id="btnTopDeleteForever" class="selection-action-btn delete-btn" style="display: none;" data-tooltip="Eliminar para siempre" data-tooltip-pos="bottom-end" aria-label="Eliminar definitivamente">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       ESTRUCTURA PRINCIPAL (SIDEBAR + CONTENIDO)
+       ====================================================================== -->
+  <div class="app-layout">
+    <!-- Telón de fondo para menú en móvil -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Barra lateral de navegación -->
+    <aside id="appSidebar" class="app-sidebar">
+      <button class="sidebar-nav-item active" data-nav="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <span class="nav-label">Notas</span>
+        <span id="badgeNotes" class="badge-count">0</span>
+      </button>
+
+      <button class="sidebar-nav-item" data-nav="reminders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span class="nav-label">Recordatorios</span>
+        <span id="badgeReminders" class="badge-count">0</span>
+      </button>
+
+      <!-- Apartado Especial: Notas Protegidas con Contraseña -->
+      <button class="sidebar-nav-item" data-nav="tags">
+        <svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/></svg>
+        <span class="nav-label">Etiquetas</span>
+        <span id="badgeTags" class="badge-count">0</span>
+      </button>
+
+      <button class="sidebar-nav-item" data-nav="locked">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span class="nav-label">Privadas</span>
+        <span id="badgeLocked" class="badge-count">0</span>
+      </button>
+
+      <button class="sidebar-nav-item" data-nav="archive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="21 8 21 21 3 21 3 8"></polyline>
+          <rect x="1" y="3" width="22" height="5"></rect>
+          <line x1="10" y1="12" x2="14" y2="12"></line>
+        </svg>
+        <span class="nav-label">Archivo</span>
+        <span id="badgeArchive" class="badge-count">0</span>
+      </button>
+
+      <button class="sidebar-nav-item" data-nav="trash">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+        <span class="nav-label">Papelera</span>
+        <span id="badgeTrash" class="badge-count">0</span>
+      </button>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- Apartado de Ajustes -->
+      <button class="sidebar-nav-item" data-nav="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="nav-label">Ajustes</span>
+      </button>
+    </aside>
+
+    <!-- Área de Contenido Principal -->
+    <main class="main-wrapper">
+      <div class="content-area">
+
+        <!-- ------------------------------------------------------------------
+             CREADOR RÁPIDO DE NOTAS
+             ------------------------------------------------------------------ -->
+        <div id="noteCreatorWrapper" class="note-creator-wrapper">
+          <div id="noteCreator" class="note-creator">
+            
+            <!-- Estado Colapsado -->
+            <div id="creatorCollapsed" class="creator-collapsed">
+              <span class="creator-placeholder">Crear una nota...</span>
+              <div class="creator-quick-actions">
+                <button type="button" class="toolbar-btn" data-tooltip="Nueva lista de tareas" data-tooltip-pos="top">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 11 12 14 22 4"></polyline>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                </button>
+                <button type="button" id="creatorQuickDrawBtn" class="toolbar-btn" data-tooltip="Nuevo dibujo" data-tooltip-pos="top" aria-label="Nuevo dibujo">
+                  <svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M17 3l4 4L9 19l-5 1 1-5z"/><path d="M14 6l4 4"/><path d="M9 21c1.5-1 2.5 1 4 0s2.5 1 4 0s2.5 1 4 0"/></svg>
+                </button>
+                <button type="button" class="toolbar-btn" data-tooltip="Añadir imagen" data-tooltip-pos="top">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Estado Expandido -->
+            <div id="creatorExpanded" class="creator-expanded-container">
+              <!-- Fila de Título y Pin -->
+              <div class="creator-title-row">
+                <input type="text" id="creatorTitle" class="input-title" placeholder="Título" maxlength="120">
+                <button type="button" id="creatorPinBtn" class="pin-toggle-btn" data-tooltip="Fijar nota arriba" data-tooltip-pos="bottom-end">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Previsualización de Imagen Adjunta -->
+              <div id="creatorImagePreview" class="image-preview-container">
+                <img id="creatorPreviewImg" src="" alt="Previsualización">
+                <button type="button" id="creatorRemoveImgBtn" class="remove-img-btn" title="Quitar foto">✕</button>
+              </div>
+
+              <!-- Cuerpo de Texto Normal -->
+<div id="creatorDrawingPreview" class="drawing-preview" style="display: none;">
+                <img id="creatorDrawingImg" src="" alt="Dibujo de la nota">
+                <div class="drawing-preview-actions">
+                  <button type="button" id="creatorDrawingEdit" class="btn-secondary">Editar dibujo</button>
+                  <button type="button" id="creatorDrawingRemove" class="remove-img-btn" title="Quitar dibujo" style="position: static;">✕</button>
+                </div>
+              </div>
+              <textarea id="creatorBody" class="input-body" placeholder="Escribe una nota... (o pega fotos con Ctrl+V)"></textarea>
+
+              <!-- Lista de Verificación (Checklist) -->
+              <div style="display: none;">
+                <div id="creatorChecklistContainer" class="checklist-container"></div>
+                <div class="checklist-add-row">
+                  <span style="font-size: 1.1rem; line-height: 1;">＋</span>
+                  <input type="text" id="creatorNewCheckInput" class="checklist-add-input" placeholder="Elemento de lista...">
+                  <button type="button" id="creatorAddCheckBtn" class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;">Añadir</button>
+                </div>
+              </div>
+
+              <!-- Indicadores de Recordatorio / Protección con Contraseña -->
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <div id="creatorReminderBadge" class="reminder-badge-container">
+                  <div class="pill-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span id="creatorReminderText"></span>
+                    <button type="button" id="creatorRemoveReminderBtn" title="Quitar recordatorio">✕</button>
+                  </div>
+                </div>
+
+                <div id="creatorLockBadge" class="reminder-badge-container">
+                  <div class="pill-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>Protegida con contraseña</span>
+                    <button type="button" id="creatorRemoveLockBtn" title="Quitar contraseña">✕</button>
+                  </div>
+                </div>
+
+                <div id="creatorBgBadge" class="reminder-badge-container">
+                  <div class="pill-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span>Fondo de nota activo</span>
+                    <button type="button" id="creatorRemoveBgBtn" title="Quitar fondo de nota">✕</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Toolbar Inferior del Creador -->
+              <div id="creatorTagChips" class="tag-chips-row"></div>
+              <div class="creator-footer">
+                <div class="creator-toolbar">
+                  <!-- Botón Recordatorio -->
+<button type="button" id="creatorThemeBtn" class="toolbar-btn" data-tooltip="Tema de esta nota" data-tooltip-pos="top" aria-label="Tema de esta nota">
+            <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 22a10 10 0 1 1 10-10c0 3-2.5 4-4.5 4H15a2 2 0 0 0-1.5 3.3c.6.8.3 2.7-1.5 2.7Z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="creatorTagBtn" class="toolbar-btn" data-tooltip="Etiquetas" data-tooltip-pos="top" aria-label="Etiquetas">
+            <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="creatorDrawBtn" class="toolbar-btn" data-tooltip="Agregar dibujo" data-tooltip-pos="top" aria-label="Agregar dibujo">
+            <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M17 3l4 4L9 19l-5 1 1-5z"/><path d="M14 6l4 4"/><path d="M9 21c1.5-1 2.5 1 4 0s2.5 1 4 0s2.5 1 4 0"/></svg>
+          </button>
+                  <button type="button" id="creatorEntryBtn" class="toolbar-btn" data-tooltip="Insertar entrada (fecha y hora)" data-tooltip-pos="top" aria-label="Insertar entrada">
+                    <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 5 8 12 15 19"></polyline></svg>
+                  </button>
+                  <button type="button" id="creatorReminderBtn" class="toolbar-btn" data-tooltip="Añadir recordatorio" data-tooltip-pos="top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                  </button>
+
+                  <!-- Botón Alternar Checklist -->
+                  <button type="button" id="creatorTypeChecklistBtn" class="toolbar-btn" data-tooltip="Casillas de verificación" data-tooltip-pos="top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 11 12 14 22 4"></polyline>
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                  </button>
+
+                  <!-- Botón Adjuntar Imagen -->
+                  <button type="button" id="creatorImageBtn" class="toolbar-btn" data-tooltip="Adjuntar foto" data-tooltip-pos="top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                  </button>
+                  <input type="file" id="creatorImageInput" accept="image/*" style="display: none;">
+
+                  <!-- Botón Proteger con Contraseña -->
+                  <button type="button" id="creatorLockBtn" class="toolbar-btn" data-tooltip="Proteger con contraseña" data-tooltip-pos="top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </button>
+
+                  <!-- Botón Fondo de Pantalla de la Nota -->
+                  <button type="button" id="creatorBgBtn" class="toolbar-btn" data-tooltip="Imagen de fondo de la nota" data-tooltip-pos="top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                      <path d="M2 17l10 5 10-5"></path>
+                      <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                  </button>
+                  <input type="file" id="creatorBgInput" accept="image/*" style="display: none;">
+                </div>
+
+                <!-- Botones Guardar / Cerrar -->
+                <div class="creator-buttons">
+                  <button type="button" id="creatorCloseBtn" class="btn-secondary">Cancelar</button>
+                  <button type="button" id="creatorSaveBtn" class="btn-primary">Guardar</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra superior para la papelera -->
+        <div id="trashToolbar" style="display: none; align-items: center; justify-content: space-between; margin-bottom: 20px; padding: 12px 18px; background-color: var(--color-danger-bg); border: 1px solid var(--color-danger-border); border-radius: var(--radius-md);">
+          <span style="font-size: 0.9rem; color: var(--color-danger); font-weight: 600;">Las notas en la papelera no se muestran en la pantalla principal.</span>
+          <button id="btnClearTrash" class="btn-primary" style="background-color: var(--color-danger); border-color: var(--color-danger); color: #fff;">Vaciar Papelera</button>
+        </div>
+
+        <!-- ------------------------------------------------------------------
+             SECCIÓN DE NOTAS FIJADAS (PINNED)
+             ------------------------------------------------------------------ -->
+        <div id="tagFilterBar" class="tag-filter-bar" style="display: none;">
+          <button type="button" id="tagFilterBack" class="icon-btn" aria-label="Volver a etiquetas" data-tooltip="Volver a etiquetas" data-tooltip-pos="bottom-start">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg>
+          </button>
+          <span class="tag-filter-chip"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/></svg> <b id="tagFilterName"></b></span>
+          <span id="tagFilterCount" class="tag-filter-count"></span>
+          <button type="button" id="tagFilterAssign" class="btn-secondary">Asignar a más notas</button>
+        </div>
+
+        <section id="pinnedSection" style="display: none; margin-bottom: 32px;">
+          <h2 class="section-title">
+            <span>Fijadas</span>
+            <span id="pinnedCount" class="badge-count">0</span>
+          </h2>
+          <div id="pinnedGrid" class="masonry-grid"></div>
+        </section>
+
+        <!-- ------------------------------------------------------------------
+             SECCIÓN DE OTRAS NOTAS
+             ------------------------------------------------------------------ -->
+        <section id="othersSection" style="display: none;">
+          <h2 id="othersTitle" class="section-title">
+            <span>Notas</span>
+            <span id="othersCount" class="badge-count">0</span>
+          </h2>
+          <div id="othersGrid" class="masonry-grid"></div>
+        </section>
+
+        <!-- ------------------------------------------------------------------
+             ESTADO VACÍO (EMPTY STATE)
+             ------------------------------------------------------------------ -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <h3 id="emptyStateTitle">Comienza a crear notas</h3>
+          <p id="emptyStateText">Escribe tus ideas, crea listas de tareas o adjunta fotos usando la barra superior.</p>
+        </div>
+
+        <!-- ------------------------------------------------------------------
+             APARTADO DE AJUSTES (Temas, Fondos, Exportación y Versión)
+             ------------------------------------------------------------------ -->
+        <section id="tagsSection" class="tags-section" style="display: none;">
+          <div class="settings-header">
+            <h2>Etiquetas</h2>
+            <p>Crea etiquetas, mira qué notas las comparten y asígnalas a varias notas a la vez. Borrar una etiqueta no borra tus notas.</p>
+          </div>
+          <div class="settings-card">
+            <div class="tag-create-row">
+              <input type="text" id="tagCreateInput" class="tag-input" placeholder="Nombre de la nueva etiqueta..." maxlength="40" autocomplete="off">
+              <button type="button" id="tagCreateBtn" class="btn-primary">Crear etiqueta</button>
+            </div>
+          </div>
+          <div class="settings-card">
+            <div class="tag-search-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg>
+              <input type="text" id="tagSearchInput" placeholder="Buscar entre tus etiquetas..." autocomplete="off">
+              <span id="tagsSummary" class="tags-summary"></span>
+            </div>
+            <div id="tagsList" class="tags-list"></div>
+          </div>
+        </section>
+
+        <section id="settingsSection" class="settings-section" style="display: none;">
+          <div class="settings-header">
+            <h2>Ajustes de MY NOTES</h2>
+            <p>Personaliza la apariencia, fondos independientes, copias de seguridad e información.</p>
+          </div>
+
+          <!-- 1. Temas -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3>Temas</h3>
+                <p>Elige cómo se ve toda la app. Abre un grupo para ver sus opciones.</p>
+              </div>
+              <button type="button" id="btnNextTheme" class="btn-secondary" style="white-space: nowrap;">Siguiente tema</button>
+            </div>
+
+            <div class="accordion" id="accIllustrated">
+              <button type="button" class="accordion-head" aria-expanded="false">
+                <span class="acc-title">Temas con ilustración <small>20</small></span>
+                <span class="acc-current" id="accIllustratedCurrent"></span>
+                <svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body"><div class="accordion-inner">
+                <div id="themesGrid" class="themes-grid"></div>
+              </div></div>
+            </div>
+
+            <div class="accordion" id="accSolid">
+              <button type="button" class="accordion-head" aria-expanded="false">
+                <span class="acc-title">Colores del sistema <small>12</small></span>
+                <span class="acc-current" id="accSolidCurrent"></span>
+                <svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body"><div class="accordion-inner">
+                <div class="solid-mode" id="solidModeToggle">
+                  <button type="button" data-mode="light">Claro</button>
+                  <button type="button" data-mode="dark">Oscuro</button>
+                </div>
+                <div id="solidGrid" class="solid-grid"></div>
+              </div></div>
+            </div>
+
+            <div class="accordion" id="accAccent">
+              <button type="button" class="accordion-head" aria-expanded="false">
+                <span class="acc-title">Color de acento <small>a tu gusto</small></span>
+                <span class="acc-current" id="accAccentCurrent"></span>
+                <svg class="acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-body"><div class="accordion-inner">
+                <p class="acc-help">Cambia el color de botones, indicadores y detalles sin cambiar de tema. Con «Teñir todo» también cambian los fondos, las ilustraciones y las superficies.</p>
+                <label class="decor-toggle-row">
+                  <input type="checkbox" id="accentAll">
+                  <span>Teñir todo, incluidos fondos e ilustraciones</span>
+                </label>
+                <div id="accentGrid" class="accent-grid"></div>
+              </div></div>
+            </div>
+          </div>
+
+          <!-- 2. Fondo Independiente de la Página -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3>Fondo de Pantalla Independiente</h3>
+                <p>Combina cualquier animación de fondo con cualquier tema, o sube tu propia imagen de fondo.</p>
+              </div>
+            </div>
+
+            <label class="decor-toggle-row">
+              <input type="checkbox" id="decorToggle" checked>
+              <span>Ilustraciones del tema (ramas, montañas, ciudad, pagoda...) y superficies translúcidas</span>
+            </label>
+
+            <label class="settings-sublabel">Animación o patrón de fondo</label>
+            <div id="bgEffectsGrid" class="bg-effects-grid"></div>
+
+            <div class="settings-divider"></div>
+
+            <label class="settings-sublabel">Imagen personalizada para el fondo de la página</label>
+            <div class="page-bg-controls">
+              <div class="page-bg-buttons">
+                <button type="button" id="btnUploadPageBg" class="btn-primary">Subir imagen de fondo</button>
+                <button type="button" id="btnRemovePageBg" class="btn-secondary" style="display: none; color: var(--color-danger);">Quitar imagen</button>
+                <input type="file" id="pageBgFileInput" accept="image/*" style="display: none;">
+              </div>
+              <div id="pageBgPreviewWrap" class="page-bg-preview-wrap" style="display: none;">
+                <img id="pageBgPreviewImg" src="" alt="Vista previa del fondo">
+                <div class="page-bg-dim-control">
+                  <label for="pageBgDimSlider">Atenuación para legibilidad: <strong id="pageBgDimValue">35%</strong></label>
+                  <input type="range" id="pageBgDimSlider" min="0" max="85" value="35">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2B. Botón de entrada -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3>Botón de entrada (fecha y hora)</h3>
+                <p>Elige qué escribe el botón de la flechita ‹ dentro de tus notas cada vez que lo toques.</p>
+              </div>
+            </div>
+            <div id="entryModeGrid" class="bg-effects-grid">
+              <button type="button" class="bg-effect-pill" data-mode="full">Fecha y hora</button>
+              <button type="button" class="bg-effect-pill" data-mode="date">Solo fecha</button>
+              <button type="button" class="bg-effect-pill" data-mode="time">Solo hora</button>
+              <button type="button" class="bg-effect-pill" data-mode="day">Solo el día</button>
+            </div>
+            <label class="entry-hour-row">
+              <input type="checkbox" id="entryHour24">
+              <span>Usar reloj de 24 horas</span>
+            </label>
+            <div class="entry-preview">
+              <span class="entry-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"></polyline></svg></span>
+              <span>Se escribirá: <strong id="entryPreview"></strong></span>
+            </div>
+          </div>
+
+          <!-- 3. Exportación y Respaldo Local -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div>
+                <h3>Exportación y Respaldo Local</h3>
+                <p>Descarga tus notas en texto plano (.txt) o crea/restaura una copia completa (.json).</p>
+              </div>
+            </div>
+            <div class="settings-export-actions">
+              <button type="button" id="btnExportAllTxt" class="btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Exportar Todo (.txt)</span>
+              </button>
+
+              <button type="button" id="btnExportJson" class="btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                  <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                <span>Guardar Copia (.json)</span>
+              </button>
+
+              <button type="button" id="btnImportJson" class="btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Restaurar Copia (.json)</span>
+              </button>
+              <input type="file" id="fileInputImport" accept=".json" style="display: none;">
+            </div>
+          </div>
+
+          <!-- 4. Información de la Aplicación -->
+          <div class="settings-card settings-about-card">
+            <div class="about-row">
+              <div>
+                <h3>MY NOTES</h3>
+                <p>Aplicación web de notas rápidas, listas, recordatorios, privacidad y personalización.</p>
+              </div>
+              <div class="version-badge">Versión 1.1</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE EDICIÓN DE NOTA
+       ====================================================================== -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <input type="text" id="editTitle" class="input-title" placeholder="Título" style="font-size: 1.15rem;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" id="editPinBtn" class="pin-toggle-btn" data-tooltip="Fijar nota" data-tooltip-pos="bottom-end">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+          <button type="button" id="editModalCloseBtn" class="icon-btn" aria-label="Cerrar nota" data-tooltip="Cerrar y guardar" data-tooltip-pos="bottom-end"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+        </div>
+      </div>
+
+      <div id="editFindBar" class="find-bar">
+        <div class="find-field">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><line x1="16" y1="16" x2="20.5" y2="20.5"></line></svg>
+          <input type="text" id="editFindInput" placeholder="Buscar en esta nota..." autocomplete="off" spellcheck="false">
+          <span id="editFindCount" class="find-count"></span>
+        </div>
+        <button type="button" id="editFindPrev" class="find-nav" aria-label="Anterior" title="Anterior (Shift+Enter)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 15 12 8 19 15"></polyline></svg>
+        </button>
+        <button type="button" id="editFindNext" class="find-nav" aria-label="Siguiente" title="Siguiente (Enter)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 12 16 19 9"></polyline></svg>
+        </button>
+        <button type="button" id="editFindClose" class="find-nav" aria-label="Cerrar búsqueda" title="Cerrar (Esc)">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Foto en edición -->
+        <div id="editImagePreview" class="image-preview-container">
+          <img id="editPreviewImg" src="" alt="Foto adjunta">
+          <button type="button" id="editRemoveImgBtn" class="remove-img-btn" title="Eliminar foto">✕</button>
+        </div>
+
+<div id="editDrawingPreview" class="drawing-preview" style="display: none;">
+          <img id="editDrawingImg" src="" alt="Dibujo de la nota">
+          <div class="drawing-preview-actions">
+            <button type="button" id="editDrawingEdit" class="btn-secondary">Editar dibujo</button>
+            <button type="button" id="editDrawingRemove" class="remove-img-btn" title="Quitar dibujo" style="position: static;">✕</button>
+          </div>
+        </div>
+        <!-- Texto normal -->
+        <textarea id="editBody" class="input-body" style="min-height: 140px;" placeholder="Nota..."></textarea>
+
+        <!-- Checklists en edición -->
+        <div style="display: none;">
+          <div id="editChecklistContainer" class="checklist-container"></div>
+          <div class="checklist-add-row">
+            <span style="font-size: 1.1rem; line-height: 1;">＋</span>
+            <input type="text" id="editNewCheckInput" class="checklist-add-input" placeholder="Añadir elemento...">
+            <button type="button" id="editAddCheckBtn" class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;">Añadir</button>
+          </div>
+        </div>
+
+        <!-- Chip de Recordatorio en modal -->
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <div id="editReminderBadge" class="reminder-badge-container">
+            <div class="pill-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="editReminderText"></span>
+              <button type="button" id="editRemoveReminderBtn" title="Eliminar recordatorio">✕</button>
+            </div>
+          </div>
+
+          <div id="editBgBadge" class="reminder-badge-container">
+            <div class="pill-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Fondo de nota activo</span>
+              <button type="button" id="editRemoveBgBtn" title="Quitar fondo de nota">✕</button>
+            </div>
+          </div>
+        </div>
+        <div id="editTagChips" class="tag-chips-row"></div>
+        <div id="editEditedAt" class="edited-at"></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="creator-toolbar" style="margin-right: auto;">
+<button type="button" id="editThemeBtn" class="toolbar-btn" data-tooltip="Tema de esta nota" data-tooltip-pos="top" aria-label="Tema de esta nota">
+            <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 22a10 10 0 1 1 10-10c0 3-2.5 4-4.5 4H15a2 2 0 0 0-1.5 3.3c.6.8.3 2.7-1.5 2.7Z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="editTagBtn" class="toolbar-btn" data-tooltip="Etiquetas" data-tooltip-pos="top" aria-label="Etiquetas">
+            <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="editEntryBtn" class="toolbar-btn" data-tooltip="Insertar entrada (fecha y hora)" data-tooltip-pos="top" aria-label="Insertar entrada">
+            <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 5 8 12 15 19"></polyline></svg>
+          </button>
+          <button type="button" id="editFindBtn" class="toolbar-btn" data-tooltip="Buscar en esta nota (Ctrl+F)" data-tooltip-pos="top" aria-label="Buscar en la nota">
+            <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="6.5"></circle><line x1="16" y1="16" x2="20.5" y2="20.5"></line></svg>
+          </button>
+          <button type="button" id="editMoreBtn" class="toolbar-btn" data-tooltip="Más opciones" data-tooltip-pos="top" aria-label="Más opciones">
+            <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="editShareBtn" class="toolbar-btn" data-tooltip="Compartir nota (.txt)" data-tooltip-pos="top" aria-label="Compartir nota">
+            <svg class="tool-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="2.8"></circle><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="19" r="2.8"></circle><line x1="8.5" y1="10.7" x2="15.5" y2="6.3"></line><line x1="8.5" y1="13.3" x2="15.5" y2="17.7"></line></svg>
+          </button>
+          <button type="button" id="editReminderBtn" class="toolbar-btn" data-tooltip="Programar recordatorio" data-tooltip-pos="top">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+          <button type="button" id="editToggleTypeBtn" class="toolbar-btn" data-tooltip="Alternar casillas de verificación" data-tooltip-pos="top">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </button>
+          <button type="button" id="editImageBtn" class="toolbar-btn" data-tooltip="Cambiar foto" data-tooltip-pos="top">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </button>
+          <button type="button" id="editLockBtn" class="toolbar-btn" data-tooltip="Proteger / Gestionar contraseña" data-tooltip-pos="top">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </button>
+          <button type="button" id="editBgBtn" class="toolbar-btn" data-tooltip="Imagen de fondo de la nota" data-tooltip-pos="top">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </button>
+          <input type="file" id="editBgInput" accept="image/*" style="display: none;">
+          <input type="file" id="editImageInput" accept="image/*" style="display: none;">
+        </div>
+
+        <button type="button" id="editSaveBtn" class="btn-primary">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE CONFIGURACIÓN DE CONTRASEÑA (Con confirmación)
+       ====================================================================== -->
+  <div id="setPasswordModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="setPasswordModalTitle">Proteger con contraseña</h3>
+        <button type="button" id="setPasswordCloseBtn" class="icon-btn" style="width: 32px; height: 32px;">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Tipo de contraseña</label>
+          <div class="password-type-group" id="passwordTypeGroup">
+            <button type="button" class="password-type-btn" data-type="numeric">Solo Números</button>
+            <button type="button" class="password-type-btn" data-type="alpha">Solo Letras</button>
+            <button type="button" class="password-type-btn active" data-type="mixed">Mezcla</button>
+          </div>
+          <span id="setPasswordHint" class="password-type-hint">Combinación de letras y números (mínimo 3 caracteres).</span>
+        </div>
+
+        <div class="form-group">
+          <label for="setPassInput">Nueva contraseña</label>
+          <div class="password-input-wrap">
+            <input type="password" id="setPassInput" class="form-control" placeholder="Escribe la contraseña..." autocomplete="new-password">
+            <button type="button" id="toggleSetPassBtn" class="input-eye-btn" aria-label="Mostrar u ocultar contraseña">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="setPassConfirmInput">Confirmar contraseña</label>
+          <div class="password-input-wrap">
+            <input type="password" id="setPassConfirmInput" class="form-control" placeholder="Repite la contraseña para verificar..." autocomplete="new-password">
+            <button type="button" id="toggleSetPassConfirmBtn" class="input-eye-btn" aria-label="Mostrar u ocultar confirmación">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="setPassError" class="form-error-msg"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="setPasswordCancelBtn" class="btn-secondary">Cancelar</button>
+        <button type="button" id="btnSavePassword" class="btn-primary">Proteger nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL PARA DESBLOQUEAR NOTA PRIVADA
+       ====================================================================== -->
+  <div id="unlockModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 id="unlockModalTitle">Nota protegida</h3>
+        <button type="button" id="unlockCloseBtn" class="icon-btn" style="width: 32px; height: 32px;">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p id="unlockModalSubtitle" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.45;">
+          Ingresa la contraseña para ver y editar el contenido de esta nota.
+        </p>
+        <div id="unlockTypeHint" class="pill-badge" style="align-self: flex-start;"></div>
+
+        <div class="form-group">
+          <label for="unlockPassInput">Contraseña</label>
+          <div class="password-input-wrap">
+            <input type="password" id="unlockPassInput" class="form-control" placeholder="Escribe la contraseña..." autocomplete="off">
+            <button type="button" id="toggleUnlockPassBtn" class="input-eye-btn" aria-label="Mostrar u ocultar contraseña">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="unlockPassError" class="form-error-msg"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="unlockCancelBtn" class="btn-secondary">Cancelar</button>
+        <button type="button" id="btnConfirmUnlock" class="btn-primary">Desbloquear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE GESTIÓN DE BLOQUEO (Cambiar o Quitar Contraseña)
+       ====================================================================== -->
+  <div id="manageLockModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="modal-header">
+        <h3>Seguridad de la nota</h3>
+        <button type="button" id="manageLockCloseBtn" class="icon-btn" style="width: 32px; height: 32px;">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; color: var(--text-secondary);">Esta nota está protegida en el apartado <strong>Privadas</strong>. ¿Qué deseas hacer?</p>
+        <div class="manage-lock-options">
+          <button type="button" id="btnChangePasswordOption" class="manage-lock-option-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+            </svg>
+            <span>Cambiar contraseña</span>
+          </button>
+          <button type="button" id="btnRemovePasswordOption" class="manage-lock-option-btn danger">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+            </svg>
+            <span>Quitar contraseña (mover a Notas)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE PROGRAMACIÓN DE RECORDATORIO
+       ====================================================================== -->
+  <div id="reminderModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>Programar Recordatorio</h3>
+        <button type="button" id="reminderModalCloseBtn" class="icon-btn" style="width: 32px; height: 32px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="reminderDateInput">Fecha</label>
+          <input type="date" id="reminderDateInput" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="reminderTimeInput">Hora</label>
+          <input type="time" id="reminderTimeInput" class="form-control">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnRemoveReminderModal" class="btn-secondary" style="margin-right: auto; color: var(--color-danger); display: none;">Quitar</button>
+        <button type="button" id="btnSaveReminder" class="btn-primary">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL VISOR DE FOTOS EN PANTALLA COMPLETA
+       ====================================================================== -->
+  <div id="imageViewerModal" class="modal-backdrop">
+    <div class="modal-box image-viewer-box">
+      <button type="button" id="imageViewerCloseBtn" class="remove-img-btn" style="top: 14px; right: 14px; width: 36px; height: 36px; z-index: 10;">✕</button>
+      <img id="imageViewerImg" class="image-viewer-img" src="" alt="Foto ampliada">
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CONTENEDOR DE ALERTAS TOAST
+       ====================================================================== -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ======================================================================
+       SCRIPTS JAVASCRIPT MODULARES (Separación de Responsabilidades)
+       ====================================================================== -->
+  <script src="js/storage.js"></script>
+  <script src="js/security.js"></script>
+  <script src="js/decor.js"></script>
+  <script src="js/notetools.js"></script>
+  <script src="js/tags.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/reminders.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
